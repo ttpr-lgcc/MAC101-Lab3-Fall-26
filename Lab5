@@ -1,0 +1,32 @@
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    int total_swipes = 95000; 
+    int jumpers = 0;
+    int half_fare_count = 0;
+    int full_fare_count = 0;
+    double total_revenue = 0.0;
+
+    for (int swipe = 1; swipe <= total_swipes; ++swipe) {
+        if (swipe % 3 == 0) {
+            ++jumpers;
+            total_revenue += 0.00;
+        } else if (swipe % 5 == 0) {
+            ++half_fare_count;
+            total_revenue += 1.45;
+        } else {
+            ++full_fare_count;
+            total_revenue += 2.90;
+        }
+    }
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Total swipes: " << total_swipes << "\n";
+    std::cout << "Jumpers ($0.00): " << jumpers << "\n";
+    std::cout << "Half Fare ($1.45): " << half_fare_count << "\n";
+    std::cout << "Full Fare ($2.90): " << full_fare_count << "\n";
+    std::cout << "Total revenue: $" << total_revenue << "\n";
+
+    return 0;
+}
